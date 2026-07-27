@@ -1,0 +1,282 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "logo": {
+    "source": "",
+    "type": "kitty-direct",
+    "width": 46,
+    "preserveAspectRatio": true,
+    "padding": {
+      "top": 6,
+      "right": 3,
+      "left": 2
+    }
+  },
+
+  "display": {
+    "separator": " → ",
+    "brightColor": true,
+    "color": {
+      "keys": "blue",
+      "separator": "default"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "[",
+        "right": "]"
+      },
+      "width": 12,
+      "color": {
+        "elapsed": "blue",
+        "total": "default",
+        "border": "default"
+      }
+    },
+    "percent": {
+      "type": ["num-color", "bar"],
+      "ndigits": 1,
+      "color": {
+        "green": "green",
+        "yellow": "yellow",
+        "red": "red"
+      }
+    },
+    "size": {
+      "binaryPrefix": "iec",
+      "ndigits": 2
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "format": "{user-name-colored}@{host-name-colored}",
+      "color": {
+        "user": "blue",
+        "at": "default",
+        "host": "blue"
+      }
+    },
+    {
+      "type": "separator",
+      "string": "─",
+      "outputColor": "default"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ SYSTEM ───────────────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "os",
+      "key": "│ OS",
+      "keyIcon": " 󰍹"
+    },
+    {
+      "type": "kernel",
+      "key": "│ Kernel",
+      "keyIcon": " "
+    },
+    {
+      "type": "uptime",
+      "key": "│ Uptime",
+      "keyIcon": " 󰔟"
+    },
+    {
+      "type": "command",
+      "key": "│ OS Age",
+      "keyIcon": " 󰔠",
+      "text": "stat -c %W / 2>/dev/null | awk -v now=$(date +%s) '{if($1>0) print int((now-$1)/86400) \" days\"; else print \"Unknown\"}'"
+    },
+    {
+      "type": "packages",
+      "key": "│ Packages",
+      "keyIcon": " 󰏖"
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ DESKTOP ──────────────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "display",
+      "key": "│ Display",
+      "keyIcon": " 󰍹",
+      "format": "{1}x{2} {3} Hz",
+      "preciseRefreshRate": true
+    },
+    {
+      "type": "de",
+      "key": "│ DE",
+      "keyIcon": " "
+    },
+    {
+      "type": "wm",
+      "key": "│ WM",
+      "keyIcon": " "
+    },
+    {
+      "type": "terminal",
+      "key": "│ Terminal",
+      "keyIcon": " "
+    },
+    {
+      "type": "shell",
+      "key": "│ Shell",
+      "keyIcon": " "
+    },
+    {
+      "type": "terminalfont",
+      "key": "│ Font",
+      "keyIcon": " "
+    },
+    {
+      "type": "cursor",
+      "key": "│ Cursor",
+      "keyIcon": " 󰆿"
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ HARDWARE ─────────────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "command",
+      "key": "│ CPU",
+      "keyIcon": " 󰻠",
+      "text": "cpu=$(awk -F': ' '/model name/ {print $2; exit}' /proc/cpuinfo | sed -E 's/\\(R\\)|\\(TM\\)//g'); freq=$(awk '{printf \"%.1f GHz\", $1/1000000}' /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq 2>/dev/null); echo \"$cpu $freq\" | awk '{$1=$1};1'"
+    },
+    {
+      "type": "gpu",
+      "key": "│ GPU",
+      "keyIcon": " 󰾲",
+      "driverSpecific": false
+    },
+    {
+      "type": "opencl",
+      "key": "│ OpenCL",
+      "keyIcon": " "
+    },
+    {
+      "type": "vulkan",
+      "key": "│ Vulkan",
+      "keyIcon": " "
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ MEMORY & STORAGE ─────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "memory",
+      "key": "│ RAM",
+      "keyIcon": " 󰍛",
+      "percent": {
+        "type": 9,
+        "green": 40,
+        "yellow": 70
+      }
+    },
+    {
+      "type": "command",
+      "key": "│ Physical",
+      "keyIcon": " 󱛟",
+      "text": "lsblk -d -n -o NAME,MODEL,SIZE -I 8,259 2>/dev/null | awk 'NR==1 {size=$NF; $NF=\"\"; name=$1; $1=\"\"; gsub(/^ +| +$/,\"\"); print ($0==\"\" ? name : $0) \" (\" size \")\"}'"
+    },
+    {
+      "type": "command",
+      "key": "│ Physical",
+      "keyIcon": " 󱛟",
+      "text": "lsblk -d -n -o NAME,MODEL,SIZE -I 8,259 2>/dev/null | awk 'NR==2 {size=$NF; $NF=\"\"; name=$1; $1=\"\"; gsub(/^ +| +$/,\"\"); print ($0==\"\" ? name : $0) \" (\" size \")\"}'"
+    },
+    {
+      "type": "command",
+      "key": "│ Physical",
+      "keyIcon": " 󱛟",
+      "text": "lsblk -d -n -o NAME,MODEL,SIZE -I 8,259 2>/dev/null | awk 'NR==3 {size=$NF; $NF=\"\"; name=$1; $1=\"\"; gsub(/^ +| +$/,\"\"); print ($0==\"\" ? name : $0) \" (\" size \")\"}'"
+    },
+    {
+      "type": "command",
+      "key": "│ Physical",
+      "keyIcon": " 󱛟",
+      "text": "lsblk -d -n -o NAME,MODEL,SIZE -I 8,259 2>/dev/null | awk 'NR==4 {size=$NF; $NF=\"\"; name=$1; $1=\"\"; gsub(/^ +| +$/,\"\"); print ($0==\"\" ? name : $0) \" (\" size \")\"}'"
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ FIRMWARE ─────────────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "bios",
+      "key": "│ BIOS",
+      "keyIcon": " 󰏓"
+    },
+    {
+      "type": "board",
+      "key": "│ Board",
+      "keyIcon": " 󰍛",
+      "format": "{1}"
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "custom",
+      "format": "┌─ RUNTIME ──────────────────────────────────────┐",
+      "outputColor": "blue"
+    },
+    {
+      "type": "loadavg",
+      "key": "│ Load Avg",
+      "keyIcon": " "
+    },
+    {
+      "type": "processes",
+      "key": "│ Processes",
+      "keyIcon": " "
+    },
+    {
+      "type": "custom",
+      "format": "└────────────────────────────────────────────────┘",
+      "outputColor": "blue"
+    },
+
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 1
+    }
+  ]
+}
